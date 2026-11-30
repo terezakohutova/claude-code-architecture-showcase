@@ -55,7 +55,7 @@ npm test
 ℹ tests 133
 ℹ pass 133
 ℹ fail 0
-OK: 22 Markdown files, all links and quoted paths resolve, no em/en dashes, tables intact.
+OK: 25 Markdown files, all links and quoted paths resolve, no em/en dashes, tables intact.
 ```
 
 ## How a rule moves
@@ -177,7 +177,17 @@ protects the files the ads agents depend on.
   the method for building this structure on a new project. Start with
   METHODOLOGY.
 - [`Feedback/`](Feedback/INDEX.md): the style rule that got escalated to a
-  hook, and the rule that feeds the tuning ledger.
+  hook, the rule that feeds the tuning ledger, and three rules taken from
+  real mistakes in my own workspace, each with what went wrong (`Why`) and
+  what to do next time (`How to apply`): a hidden overlay that swallowed
+  every click ([hidden-attribute-vs-css-display](Feedback/hidden-attribute-vs-css-display.md)),
+  a hand-written demo output with three mistakes in it
+  ([blind-verify-before-publishing](Feedback/blind-verify-before-publishing.md)),
+  and a push that nobody was ever going to hear about
+  ([release-not-just-push](Feedback/release-not-just-push.md)).
+  `npm test` checks that every rule has frontmatter, a `Why` and a
+  `How to apply` in its text (not in code or comments), a link from the
+  index, and `[[links]]` only to rules that exist.
 - [`.claude/skills/`](.claude/skills): `product-listing` (Draft -> Ready for
   review; Live only once a person has posted it) and `commitment-tracker`,
   which writes to [`TODO.md`](TODO.md).

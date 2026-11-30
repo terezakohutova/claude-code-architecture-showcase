@@ -7,7 +7,9 @@
 //   3. no em dash or en dash anywhere, the house rule the style-guard hook
 //      enforces for the workspace applies to this repo's own docs too,
 //   4. no unescaped "|" inside `code` in a table row (GitHub would split
-//      the cell there).
+//      the cell there),
+//   5. every Feedback rule has frontmatter, Why, How to apply, an index line
+//      and [[links]] only to existing rules.
 // Exits 1 and lists every problem if anything fails.
 //
 // Run: node scripts/check-docs.js   (no dependencies)
@@ -71,6 +73,44 @@ for (const file of files) {
       if (/(^|[^\\])\|/.test(m[0])) problems.push(`${rel}:${i + 1} unescaped | inside code in a table row`);
     }
   });
+}
+
+// 5. Every Feedback rule has the shape agents rely on: frontmatter whose
+//    name matches the file, a description, a **Why:** and a **How to apply:**,
+//    a line in Feedback/INDEX.md, and [[links]] only to rules that exist.
+const FB = path.join(ROOT, "Feedback");
+const rules = fs.readdirSync(FB).filter((f) => f.endsWith(".md") && f !== "INDEX.md");
+const ruleNames = new Set(rules.map((f) => f.replace(/\.md$/, "")));
+// Prose only: no fenced code, no HTML comments, no `inline code`.
+const prose = (t) => stripFences(t).replace(/<!--[\s\S]*?-->/g, " ").replace(/`[^`\n]*`/g, " ");
+const yamlValue = (fm, key) => {
+  const m = fm.match(new RegExp(`^${key}:[ \\t]*(.*)$`, "m"));
+  return m ? m[1].trim().replace(/^(["'])(.*)\1$/, "$2").trim() : "";
+};
+const read = (p) => fs.readFileSync(p, "utf8").replace(/^﻿/, "").replace(/\r\n/g, "\n");
+const indexLinks = new Set(
+  [...prose(read(path.join(FB, "INDEX.md"))).matchAll(/\]\((?:\.\/)?([^)#\s]+)(?:#[^)]*)?\)/g)].map((m) => m[1])
+);
+for (const entry of fs.readdirSync(FB, { withFileTypes: true })) {
+  if (entry.isDirectory()) problems.push(`Feedback/${entry.name}/: rules live directly in Feedback/, not in subfolders`);
+}
+for (const f of rules) {
+  const rel = `Feedback/${f}`;
+  const raw = read(path.join(FB, f));
+  const fm = raw.match(/^---\n([\s\S]*?)\n---\n/);
+  const body = prose(fm ? raw.slice(fm[0].length) : raw);
+  if (!fm) problems.push(`${rel}: no frontmatter`);
+  else {
+    const name = yamlValue(fm[1], "name");
+    if (name !== f.replace(/\.md$/, "")) problems.push(`${rel}: frontmatter name "${name}" does not match the file name`);
+    if (!yamlValue(fm[1], "description")) problems.push(`${rel}: no description`);
+  }
+  if (!body.includes("**Why:**")) problems.push(`${rel}: no **Why:** in the text`);
+  if (!body.includes("**How to apply:**")) problems.push(`${rel}: no **How to apply:** in the text`);
+  if (!indexLinks.has(f)) problems.push(`${rel}: not linked from Feedback/INDEX.md`);
+  for (const m of body.matchAll(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g)) {
+    if (!ruleNames.has(m[1].trim())) problems.push(`${rel}: [[${m[1]}]] is not a rule in Feedback/`);
+  }
 }
 
 if (problems.length) {
