@@ -1,4 +1,4 @@
-<img src=".github/brand/header.png" alt="Acc. No. 003 · Claude Code Workspace: My real workspace with the company taken out: one rule per file, hooks that block, skills, scoped agents." width="100%">
+<img src=".github/brand/header.png" alt="Claude Code Workspace: My real workspace with the company taken out: one rule per file, hooks that block, skills, scoped agents." width="100%">
 
 # Claude Code workspace architecture
 
@@ -252,4 +252,4 @@ business being public. This repo keeps the shape, not a copy.
 
 ---
 
-<sub>Acc. No. 003 in <a href="https://github.com/terezakohutova">Tereza Kohutová's collection</a> of tested tools for marketing work with Claude Code.</sub>
+<sub>Part of <a href="https://github.com/terezakohutova">Tereza Kohutová's collection</a> of tested tools for marketing work with Claude Code.</sub>
