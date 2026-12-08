@@ -1,3 +1,5 @@
+<img src=".github/brand/header.png" alt="Acc. No. 003 · Claude Code Workspace: My real workspace with the company taken out: one rule per file, hooks that block, skills, scoped agents." width="100%">
+
 # Claude Code workspace architecture
 
 [![CI](https://github.com/terezakohutova/claude-code-architecture-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/terezakohutova/claude-code-architecture-showcase/actions/workflows/ci.yml)
@@ -247,3 +249,7 @@ boundary, and these are the gaps:
 My real workspace has more sub-projects, skills and integrations (mail,
 notes, browser automation) and a lot of business detail that has no
 business being public. This repo keeps the shape, not a copy.
+
+---
+
+<sub>Acc. No. 003 in <a href="https://github.com/terezakohutova">Tereza Kohutová's collection</a> of tested tools for marketing work with Claude Code.</sub>
