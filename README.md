@@ -179,14 +179,16 @@ protects the files the ads agents depend on.
   the method for building this structure on a new project. Start with
   METHODOLOGY.
 - [`Feedback/`](Feedback/INDEX.md): the style rule that got escalated to a
-  hook, the rule that feeds the tuning ledger, and three rules taken from
+  hook, the rule that feeds the tuning ledger, and four rules taken from
   real mistakes in my own workspace, each with what went wrong (`Why`) and
   what to do next time (`How to apply`): a hidden overlay that swallowed
   every click ([hidden-attribute-vs-css-display](Feedback/hidden-attribute-vs-css-display.md)),
   a hand-written demo output with three mistakes in it
   ([blind-verify-before-publishing](Feedback/blind-verify-before-publishing.md)),
-  and a push that nobody was ever going to hear about
-  ([release-not-just-push](Feedback/release-not-just-push.md)).
+  a push that nobody was ever going to hear about
+  ([release-not-just-push](Feedback/release-not-just-push.md)),
+  and a broken status that was reported as "out of scope" instead of fixed
+  ([fix-it-dont-just-report-it](Feedback/fix-it-dont-just-report-it.md)).
   `npm test` checks that every rule has frontmatter, a `Why` and a
   `How to apply` in its text (not in code or comments), a link from the
   index, and `[[links]]` only to rules that exist.
